@@ -209,7 +209,7 @@ jobs:
           node verify/cli.mjs verify "$pack"
           mkdir -p "$pack/proofs"
           node verify/cli.mjs huggingface "$pack" "neo-ai-evaluations-$PACK" public "https://github.com/${{ github.repository }}" > "$pack/proofs/huggingface-record.json"
-          node verify/cli.mjs proof "$pack" "$(jq -c '{provider:"Hugging Face (dataset)",group:"provenance",status:"verified",file:"proofs/huggingface-record.json",must_name_manifest_digest:true,url:.url,detail:("The per-task public results as an open dataset: " + .url + ". Every file was read back and has the SHA-256 of the pack.")}' "$pack/proofs/huggingface-record.json")"
+          node verify/cli.mjs proof "$pack" "$(jq -c '{provider:"Hugging Face (dataset)",group:"provenance",status:"verified",file:"proofs/huggingface-record.json",must_name_manifest_digest:true,url:.url,detail:("The text files of the pack (per-task results for an official test; manifest, ledger entries and root for a Lab Brief) as an open dataset: " + .url + ". Every file was read back and has the SHA-256 of the pack.")}' "$pack/proofs/huggingface-record.json")"
       - name: Zenodo DOI of a published release of this repository
         # Zenodo archives every GitHub release of this repository by itself (GitHub integration; no token here). This
         # step reads the public record of the DOI, downloads its archive and checks that it holds this very manifest.
@@ -255,12 +255,14 @@ jobs:
           mkdir -p /tmp/edition
           curl -fsS --retry 3 --max-time 60 "$SITE/data/evaluations.json" -o /tmp/edition/evaluations.json
           curl -fsS --retry 3 --max-time 60 "$SITE/neolabs-manifest.json" -o /tmp/edition/site-manifest.json
-          file="$(jq -r --arg id "$PACK" '.tests[] | select(.id == $id) | .publicPdf.file // empty' /tmp/edition/evaluations.json)"
-          printf '%s' "$file" | grep -Eq '^[a-z0-9.-]+\.pdf$' || { echo "The official site names no public PDF for $PACK"; exit 1; }
+          # An official test names its Public Edition under tests[].publicPdf; a Lab Brief (ADR-0161) under labBriefs[].pdf.
+          file="$(jq -r --arg id "$PACK" '[(.tests // [])[] | select(.id == $id) | .publicPdf.file] + [(.labBriefs // [])[] | select(.id == $id) | .pdf.file] | map(select(. != null)) | .[0] // empty' /tmp/edition/evaluations.json)"
+          printf '%s' "$file" | grep -Eq '^[A-Za-z0-9._-]+\.pdf$' || { echo "The official site names no public PDF for $PACK"; exit 1; }
+          page="official-tests/$PACK/"; if [ "$(jq -r '.kind // "test"' "packs/$PACK/manifest.json")" = lab-brief ]; then page="lab-briefs/$PACK/"; fi
           declared="$(jq -r --arg path "/evaluations/reports/$file" '.files[] | select(.path == $path) | .sha256' /tmp/edition/site-manifest.json)"
           curl -fsS --retry 3 --max-time 120 "$SITE/reports/$file" -o "/tmp/edition/$file"
           [ "$(sha256sum "/tmp/edition/$file" | cut -d' ' -f1)" = "$declared" ] || { echo "The PDF served by the official site does not have the fingerprint the site publishes"; exit 1; }
-          { echo "PDF=/tmp/edition/$file"; echo "PDF_SHA256=$declared"; echo "REPORT=$SITE/official-tests/$PACK/"; echo "DOI=$(jq -r '[.proofs[] | select(.doi != null) | .doi][0] // ""' "packs/$PACK/publication-index.json")"; } >> "$GITHUB_ENV"
+          { echo "PDF=/tmp/edition/$file"; echo "PDF_SHA256=$declared"; echo "REPORT=$SITE/$page"; echo "DOI=$(jq -r '[.proofs[] | select(.doi != null) | .doi][0] // ""' "packs/$PACK/publication-index.json")"; } >> "$GITHUB_ENV"
       - name: Internet Archive - one public item per edition, every file read back and compared
         if: github.event_name == 'workflow_dispatch' && inputs.internet_archive == 'PUBLIC'
         env:
@@ -274,7 +276,7 @@ jobs:
           mkdir -p "$pack/proofs"
           node verify/cli.mjs internet-archive "$pack" "neo-ai-evaluations-$PACK" public "$PDF" "$DOI" "$REPORT" "https://github.com/${{ github.repository }}" > "$pack/proofs/internet-archive-record.json"
           jq --arg sha "$PDF_SHA256" '. + {official_pdf_sha256: $sha}' "$pack/proofs/internet-archive-record.json" > /tmp/ia.json && mv /tmp/ia.json "$pack/proofs/internet-archive-record.json"
-          node verify/cli.mjs proof "$pack" "$(jq -c '{provider:"Internet Archive",group:"provenance",status:.status,external_id:.identifier,file:"proofs/internet-archive-record.json",must_name_manifest_digest:true,url:.url,checked_at:.checked_at,detail:(if .status == "verified" then "The report PDF, the manifest and the per-task results of this edition are a public item of the Internet Archive. Every file was downloaded again from the item and has the SHA-256 of the official file." else "The files were sent to the Internet Archive, which has not served all of them yet. The workflow reads them again at its next run." end)}' "$pack/proofs/internet-archive-record.json")"
+          node verify/cli.mjs proof "$pack" "$(jq -c '{provider:"Internet Archive",group:"provenance",status:.status,external_id:.identifier,file:"proofs/internet-archive-record.json",must_name_manifest_digest:true,url:.url,checked_at:.checked_at,detail:(if .status == "verified" then "The report PDF, the manifest and the files of this edition (per-task results for an official test; ledger entries and DigiCert time-stamps for a Lab Brief) are a public item of the Internet Archive. Every file was downloaded again from the item and has the SHA-256 of the official file." else "The files were sent to the Internet Archive, which has not served all of them yet. The workflow reads them again at its next run." end)}' "$pack/proofs/internet-archive-record.json")"
           jq -r '"- item: \(.url)\n- status: \(.status)\n- files: \(.files | length)"' "$pack/proofs/internet-archive-record.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Kaggle - the per-task results as a public dataset, downloaded again and compared
         if: github.event_name == 'workflow_dispatch' && inputs.kaggle == 'PUBLIC'

@@ -19,6 +19,16 @@ const ascii = (value) => String(value).replace(/[^\x20-\x7E]/g, '-');
 export async function editionFiles(read, pdf = null) {
   const plan = await depositPlan(read);
   const manifest = JSON.parse(new TextDecoder().decode(plan.files.find((file) => file.name === 'manifest.json').bytes));
+  if (manifest.kind === 'lab-brief') {
+    // A Lab Brief (ADR-0161) has no per-task results: its edition is every file of the pack (manifest, canonical form,
+    // Proof Ledger entries, DigiCert tokens, root, PDF). A PDF given by the caller must be the one the pack holds.
+    const files = plan.files.map((file) => ({ name: file.name, bytes: file.bytes }));
+    if (pdf !== null) {
+      const inPack = files.find((file) => file.name.endsWith('.pdf'));
+      if (!inPack || (await sha256(inPack.bytes)) !== (await sha256(pdf.bytes))) throw new Error('the PDF given is not the PDF of the pack');
+    }
+    return { plan, manifest, resultsName: null, files };
+  }
   const resultsName = String(manifest.results?.file ?? 'results.json');
   const files = plan.files.filter((file) => ['manifest.json', 'manifest.jcs', resultsName].includes(file.name));
   if (!files.some((file) => file.name === resultsName)) throw new Error(`${resultsName} is named by the manifest and is not in the pack`);
@@ -30,8 +40,9 @@ export async function editionFiles(read, pdf = null) {
 export function archiveMetadata({ manifest, digest, rehearsal, doi = null, report = null, repository = null }) {
   const title = String(manifest.test?.title ?? 'Official test').replace(/^NEOLABS /, 'NEO AI Evaluations - ');
   const number = manifest.test?.number;
+  const brief = manifest.kind === 'lab-brief';
   const description = [
-    `${title}: the public report, the manifest and the per-task public results of this edition.`,
+    brief ? `${title}: lab measurements of the NEO AI Model Lab, not an official test. The public report, the manifest, the Proof Ledger entries and their DigiCert RFC 3161 time-stamps.` : `${title}: the public report, the manifest and the per-task public results of this edition.`,
     `SHA-256 of the RFC 8785 form of the manifest: ${digest}.`,
     doi ? `DOI of the archived release: https://doi.org/${doi}.` : '',
     report ? `Official page: ${report}.` : '',
@@ -41,7 +52,7 @@ export function archiveMetadata({ manifest, digest, rehearsal, doi = null, repor
   const meta = {
     mediatype: 'texts',
     collection: rehearsal ? 'test_collection' : 'opensource',
-    title: `${rehearsal ? '[REHEARSAL, removed by the Archive] ' : ''}${title}${number ? ` (Official Test No. ${String(number)})` : ''}`,
+    title: `${rehearsal ? '[REHEARSAL, removed by the Archive] ' : ''}${title}${number && !brief ? ` (Official Test No. ${String(number)})` : ''}`,
     creator: HOLDER,
     date: String(manifest.campaign?.declared_finished_at ?? manifest.generated_at ?? '').slice(0, 10),
     description,
@@ -157,6 +168,7 @@ export function dataDictionary({ manifest, digest, doi = null, report = null, re
 export async function kaggleFolder({ read, owner, slug, pdf = null, doi = null, report = null, repository = null }) {
   if (!/^[a-z0-9][a-z0-9-]{2,49}$/.test(owner) || !/^[a-z0-9][a-z0-9-]{5,49}$/.test(slug)) throw new Error('the owner or the name of the dataset is not a simple slug');
   const { plan, manifest, resultsName, files } = await editionFiles(read, pdf);
+  if (resultsName === null) throw new Error('a Lab Brief has no per-task results: a Kaggle dataset does not apply');
   const results = JSON.parse(new TextDecoder().decode(files.find((file) => file.name === resultsName).bytes));
   const title = String(manifest.test?.title ?? 'Official test').replace(/^NEOLABS /, 'NEO AI Evaluations - ');
   const readme = dataDictionary({ manifest, digest: plan.manifest_sha256, doi, report, repository, pdfName: pdf?.name ?? null });

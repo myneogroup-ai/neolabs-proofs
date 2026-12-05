@@ -31,7 +31,16 @@ function caller(fetcher, token) {
 }
 
 /** The dataset card: what the files are, what they are not. No provider, no model, no amount spent. */
-export function datasetCard(plan, title, repository) {
+export function datasetCard(plan, title, repository, kind = null) {
+  if (kind === 'lab-brief') return [
+    '---', 'license: cc-by-4.0', 'pretty_name: NEO AI Evaluations - Lab Brief evidence pack', '---', '',
+    `# ${title}: evidence pack`, '',
+    'Lab measurements of the NEO AI Model Lab, not an official test. The manifest holds the figures of the brief; the Proof Ledger entries sealed each lab run, and each entry hash was time-stamped by DigiCert (RFC 3161) the second its run ended.',
+    `SHA-256 of the RFC 8785 form of the manifest: \`${plan.manifest_sha256}\`.`, '',
+    `Every file here has the SHA-256 the manifest records; the public verifier checks them${repository ? ` (${repository})` : ''}. A Lab Brief publishes no per-task results.`,
+    'The report (PDF) and the time-stamp tokens are binary files: they are in the public proof repository, not here.', '',
+    `Holder: ${HOLDER}. Licence of the data: CC BY 4.0.`, '',
+  ].join('\n');
   return [
     '---', 'license: cc-by-4.0', 'pretty_name: NEO AI Evaluations - evidence pack', '---', '',
     `# ${title}: evidence pack`, '',
@@ -63,7 +72,7 @@ export async function publishToHuggingFace({ token, read, name, title = 'NEOLABS
   try {
     // A dataset repository takes text files in a plain commit; a binary file (the PDF of the report, a time-stamp
     // token) would need its large-file protocol and is not data: those stay in the proof repository and the DOI.
-    const files = [...plan.files.filter((file) => TEXT_FILE.test(file.name)), { name: 'README.md', bytes: text(datasetCard(plan, title, repository)) }];
+    const files = [...plan.files.filter((file) => TEXT_FILE.test(file.name)), { name: 'README.md', bytes: text(datasetCard(plan, title, repository, JSON.parse(new TextDecoder().decode(plan.files.find((file) => file.name === 'manifest.json').bytes)).kind ?? null)) }];
     const lines = [{ key: 'header', value: { summary: `Evidence pack, manifest ${plan.manifest_sha256.slice(0, 12)}`, description: '' } }, ...files.map((file) => ({ key: 'file', value: { path: file.name, encoding: 'base64', content: base64(file.bytes) } }))];
     const commit = await call('commit the pack', `${api}/api/datasets/${repo}/commit/main`, { method: 'POST', headers: { 'Content-Type': 'application/x-ndjson' }, body: lines.map((line) => JSON.stringify(line)).join('\n') });
     const checked = [];
