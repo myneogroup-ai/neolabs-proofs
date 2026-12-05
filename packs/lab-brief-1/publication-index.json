@@ -1,6 +1,36 @@
 {
   "schema": "neolabs.publication-index/1",
   "manifest_sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
-  "updated_at": "2026-12-05T14:00:00Z",
-  "proofs": []
+  "updated_at": "2026-12-05T14:19:54.138Z",
+  "proofs": [
+    {
+      "provider": "FreeTSA",
+      "group": "date",
+      "status": "verified",
+      "file": "proofs/freetsa.tsr",
+      "must_contain_manifest_digest": true,
+      "detail": "RFC 3161 time-stamp of the manifest by FreeTSA (a free, community authority; complementary to the DigiCert time-stamp of the ledger).",
+      "verify_command": "openssl ts -verify -data proofs/manifest.jcs -in proofs/freetsa.tsr -CAfile proofs/freetsa-cacert.pem -untrusted proofs/freetsa-tsa.crt",
+      "checked_at": "2026-12-05T14:19:49Z"
+    },
+    {
+      "provider": "OpenTimestamps (Bitcoin)",
+      "group": "date",
+      "status": "pending",
+      "file": "proofs/manifest.jcs.ots",
+      "must_contain_manifest_digest": true,
+      "detail": "Submitted to the public calendars; awaiting confirmation in a Bitcoin block.",
+      "checked_at": "2026-12-05T14:19:54Z"
+    },
+    {
+      "provider": "Sigstore (Fulcio, Rekor)",
+      "group": "integrity",
+      "status": "verified",
+      "kind": "sigstore-bundle",
+      "file": "proofs/manifest.sigstore.json",
+      "detail": "Signed by the workflow https://github.com/myneogroup-ai/neolabs-proofs/.github/workflows/proofs.yml@refs/heads/main; inclusion in Rekor verified.",
+      "verify_command": "cosign verify-blob --bundle proofs/manifest.sigstore.json --certificate-identity https://github.com/myneogroup-ai/neolabs-proofs/.github/workflows/proofs.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com proofs/manifest.jcs",
+      "checked_at": "2026-12-05T14:19:49Z"
+    }
+  ]
 }
