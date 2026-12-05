@@ -156,6 +156,12 @@ def main(argv):
     try:
         manifest_bytes = read(location, 'manifest.json')
         manifest = json.loads(manifest_bytes)
+        if manifest.get('kind') == 'lab-brief':
+            # A Lab Brief (ADR-0161) reports lab measurements with no public per-task results: nothing to recalculate.
+            print('Lab Brief %s: no public per-task results; every indicator is "Not applicable" (lab measurements, '
+                  'not an official test). The files, ledger entries and time-stamps are checked by verify/cli.mjs.'
+                  % manifest.get('test', {}).get('id', '?'))
+            return 0
         results_name = manifest['results']['file']
         results_bytes = read(location, results_name)
         results = json.loads(results_bytes)
