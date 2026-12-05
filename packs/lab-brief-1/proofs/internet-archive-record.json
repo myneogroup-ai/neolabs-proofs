@@ -1,0 +1,85 @@
+{
+  "service": "internet-archive",
+  "rehearsal": false,
+  "identifier": "neo-ai-evaluations-lab-brief-1",
+  "url": "https://archive.org/details/neo-ai-evaluations-lab-brief-1",
+  "status": "verified",
+  "manifest_sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
+  "doi": null,
+  "files": [
+    {
+      "name": "manifest.json",
+      "sha256": "3098882864f7ab8df924e42358ab0947ca75612dfff228fc72b96ebfbc80c26d",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/manifest.json",
+      "status": "verified"
+    },
+    {
+      "name": "manifest.jcs",
+      "sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/manifest.jcs",
+      "status": "verified"
+    },
+    {
+      "name": "ledger-entry-6975.json",
+      "sha256": "cf774b2d7eaba6f8ba652b786bec7b61f9e61a2c0f97fc0416a783816ca1d78b",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/ledger-entry-6975.json",
+      "status": "verified"
+    },
+    {
+      "name": "lab-campaign-6975.digicert.tsr",
+      "sha256": "5ab0684b84921faa22d39913ac3e5722effe9177359a3b241555ac3b5851600c",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/lab-campaign-6975.digicert.tsr",
+      "status": "verified"
+    },
+    {
+      "name": "ledger-entry-7132.json",
+      "sha256": "1a6ac9cd6190d8b5adb185fb73c76333a6219d8c69749cecacf9c73cc1d05042",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/ledger-entry-7132.json",
+      "status": "verified"
+    },
+    {
+      "name": "lab-campaign-7132.digicert.tsr",
+      "sha256": "b9e4ac958230abc68fadc8fd59d43b6934d06e1498ba1b4011403403459e66e1",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/lab-campaign-7132.digicert.tsr",
+      "status": "verified"
+    },
+    {
+      "name": "ledger-entry-7236.json",
+      "sha256": "23555e8a10f44d7c75edf6686ce5bba98951bb7752fc767757eca272f435fcd8",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/ledger-entry-7236.json",
+      "status": "verified"
+    },
+    {
+      "name": "lab-campaign-7236.digicert.tsr",
+      "sha256": "3ebc1da650067ee917943de95154b856782072cd9baad06c3e57371843e2806c",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/lab-campaign-7236.digicert.tsr",
+      "status": "verified"
+    },
+    {
+      "name": "ledger-entry-7343.json",
+      "sha256": "341b81cd34e3be753f77f35d7f58a2998e0c6b42f058dade22025cc2f01949c6",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/ledger-entry-7343.json",
+      "status": "verified"
+    },
+    {
+      "name": "lab-campaign-7343.digicert.tsr",
+      "sha256": "713a270e72091cf534cdad1fabbf7dab973703626611528478f173304787e8a0",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/lab-campaign-7343.digicert.tsr",
+      "status": "verified"
+    },
+    {
+      "name": "digicert-trusted-root-g4.pem",
+      "sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/digicert-trusted-root-g4.pem",
+      "status": "verified"
+    },
+    {
+      "name": "neo-ai-model-lab-lili-lab-brief-no1-2026-12-05.pdf",
+      "sha256": "5f51a57671835c1d187c45da73596ea30da520c3156fda4f51f362f746ce7690",
+      "url": "https://archive.org/download/neo-ai-evaluations-lab-brief-1/neo-ai-model-lab-lili-lab-brief-no1-2026-12-05.pdf",
+      "status": "verified"
+    }
+  ],
+  "checked_at": "2026-12-05T15:50:15.089Z",
+  "official_pdf_sha256": "5f51a57671835c1d187c45da73596ea30da520c3156fda4f51f362f746ce7690"
+}

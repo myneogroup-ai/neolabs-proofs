@@ -1,7 +1,7 @@
 {
   "schema": "neolabs.publication-index/1",
   "manifest_sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
-  "updated_at": "2026-12-05T15:23:57.366Z",
+  "updated_at": "2026-12-05T15:50:15.124Z",
   "proofs": [
     {
       "provider": "FreeTSA",
@@ -14,13 +14,33 @@
       "checked_at": "2026-12-05T14:19:49Z"
     },
     {
+      "provider": "Hugging Face (dataset)",
+      "group": "provenance",
+      "status": "verified",
+      "file": "proofs/huggingface-record.json",
+      "must_name_manifest_digest": true,
+      "url": "https://huggingface.co/datasets/NEOTECHLABS/neo-ai-evaluations-lab-brief-1",
+      "detail": "The text files of the pack (per-task results for an official test; manifest, ledger entries and root for a Lab Brief) as an open dataset: https://huggingface.co/datasets/NEOTECHLABS/neo-ai-evaluations-lab-brief-1. Every file was read back and has the SHA-256 of the pack."
+    },
+    {
+      "provider": "Internet Archive",
+      "group": "provenance",
+      "status": "verified",
+      "external_id": "neo-ai-evaluations-lab-brief-1",
+      "file": "proofs/internet-archive-record.json",
+      "must_name_manifest_digest": true,
+      "url": "https://archive.org/details/neo-ai-evaluations-lab-brief-1",
+      "checked_at": "2026-12-05T15:50:15.089Z",
+      "detail": "The report PDF, the manifest and the files of this edition (per-task results for an official test; ledger entries and DigiCert time-stamps for a Lab Brief) are a public item of the Internet Archive. Every file was downloaded again from the item and has the SHA-256 of the official file."
+    },
+    {
       "provider": "OpenTimestamps (Bitcoin)",
       "group": "date",
       "status": "pending",
       "file": "proofs/manifest.jcs.ots",
       "must_contain_manifest_digest": true,
       "detail": "Submitted to the public calendars; awaiting confirmation in a Bitcoin block.",
-      "checked_at": "2026-12-05T15:23:57Z"
+      "checked_at": "2026-12-05T15:26:18Z"
     },
     {
       "provider": "Sigstore (Fulcio, Rekor)",

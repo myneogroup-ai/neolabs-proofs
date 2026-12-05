@@ -1,0 +1,43 @@
+{
+  "service": "huggingface",
+  "rehearsal": false,
+  "repository": "NEOTECHLABS/neo-ai-evaluations-lab-brief-1",
+  "url": "https://huggingface.co/datasets/NEOTECHLABS/neo-ai-evaluations-lab-brief-1",
+  "commit": "4e2263e9b485b59a05a41d1e6fa39ab4c6082be1",
+  "manifest_sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
+  "files": [
+    {
+      "name": "manifest.json",
+      "sha256": "3098882864f7ab8df924e42358ab0947ca75612dfff228fc72b96ebfbc80c26d"
+    },
+    {
+      "name": "manifest.jcs",
+      "sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e"
+    },
+    {
+      "name": "ledger-entry-6975.json",
+      "sha256": "cf774b2d7eaba6f8ba652b786bec7b61f9e61a2c0f97fc0416a783816ca1d78b"
+    },
+    {
+      "name": "ledger-entry-7132.json",
+      "sha256": "1a6ac9cd6190d8b5adb185fb73c76333a6219d8c69749cecacf9c73cc1d05042"
+    },
+    {
+      "name": "ledger-entry-7236.json",
+      "sha256": "23555e8a10f44d7c75edf6686ce5bba98951bb7752fc767757eca272f435fcd8"
+    },
+    {
+      "name": "ledger-entry-7343.json",
+      "sha256": "341b81cd34e3be753f77f35d7f58a2998e0c6b42f058dade22025cc2f01949c6"
+    },
+    {
+      "name": "digicert-trusted-root-g4.pem",
+      "sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee"
+    },
+    {
+      "name": "README.md",
+      "sha256": "978491d91db93d673c815d976d90d4acd5cf8397bc006fe88da620caa71a51d0"
+    }
+  ],
+  "deleted": false
+}
