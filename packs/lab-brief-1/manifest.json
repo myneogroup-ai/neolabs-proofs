@@ -1,0 +1,472 @@
+{
+  "schema": "neolabs.manifest/1",
+  "kind": "lab-brief",
+  "manifest_version": 1,
+  "previous_manifest_sha256": null,
+  "generated_at": "2026-12-05T14:00:00Z",
+  "test": {
+    "id": "lab-brief-1",
+    "title": "NEO AI Model Lab - LILI Lab Brief No. 1",
+    "kind": "lab-brief",
+    "date": "2026-12-05",
+    "statement": "Lab measurements of the NEO AI Model Lab. Not an official test: no protocol or target was time-stamped before these runs. The reference figures are those of Official Test No. 4 on the same 99 tasks (packs/test-4).",
+    "mentions": [
+      "97 of 99 tasks correct",
+      "lab measurement",
+      "reference figures from Official Test No. 4 on the same 99 tasks"
+    ]
+  },
+  "campaign": {
+    "task_set": "the 99 tasks of Official Test No. 4 (v7-2026-11-25), one known answer each",
+    "runs": [
+      {
+        "lab_run": "01a235ad-f358-712a-a861-cd2b8c8075e5",
+        "label": "agreement check, 2 December",
+        "finished_at": "2026-12-02T07:50:31.379Z",
+        "ledger_entry": 6975
+      },
+      {
+        "lab_run": "01a23bde-2876-73ee-b20a-1cee33ecd12f",
+        "label": "fast setting, 3 December",
+        "finished_at": "2026-12-03T12:33:42.664Z",
+        "ledger_entry": 7132
+      },
+      {
+        "lab_run": "01a23c64-9477-78c7-95a9-ac4face3a83b",
+        "label": "agreement check, 3 December",
+        "finished_at": "2026-12-03T15:04:25.013Z",
+        "ledger_entry": 7236
+      },
+      {
+        "lab_run": "01a24090-52ed-7f5c-a8c0-8968974e4bff",
+        "label": "agreement check, 4 December",
+        "finished_at": "2026-12-04T10:33:12.136Z",
+        "ledger_entry": 7343
+      }
+    ],
+    "preregistration": {
+      "status": "not_applicable",
+      "detail": "A Lab Brief is not preregistered: it reports lab measurements. The official tests are preregistered (packs/test-4)."
+    },
+    "public_sample": {
+      "status": "not_applicable",
+      "detail": "No public draw for a Lab Brief."
+    }
+  },
+  "versions": {},
+  "files": [
+    {
+      "path": "ledger-entry-6975.json",
+      "sha256": "cf774b2d7eaba6f8ba652b786bec7b61f9e61a2c0f97fc0416a783816ca1d78b",
+      "bytes": 5075,
+      "role": "Proof Ledger entry No. 6975 (lab run 01a235ad-f358-712a-a861-cd2b8c8075e5, agreement check, 2 December)"
+    },
+    {
+      "path": "lab-campaign-6975.digicert.tsr",
+      "sha256": "5ab0684b84921faa22d39913ac3e5722effe9177359a3b241555ac3b5851600c",
+      "bytes": 6007,
+      "role": "DigiCert RFC 3161 time-stamp of entry No. 6975"
+    },
+    {
+      "path": "ledger-entry-7132.json",
+      "sha256": "1a6ac9cd6190d8b5adb185fb73c76333a6219d8c69749cecacf9c73cc1d05042",
+      "bytes": 5075,
+      "role": "Proof Ledger entry No. 7132 (lab run 01a23bde-2876-73ee-b20a-1cee33ecd12f, fast setting, 3 December)"
+    },
+    {
+      "path": "lab-campaign-7132.digicert.tsr",
+      "sha256": "b9e4ac958230abc68fadc8fd59d43b6934d06e1498ba1b4011403403459e66e1",
+      "bytes": 6007,
+      "role": "DigiCert RFC 3161 time-stamp of entry No. 7132"
+    },
+    {
+      "path": "ledger-entry-7236.json",
+      "sha256": "23555e8a10f44d7c75edf6686ce5bba98951bb7752fc767757eca272f435fcd8",
+      "bytes": 5075,
+      "role": "Proof Ledger entry No. 7236 (lab run 01a23c64-9477-78c7-95a9-ac4face3a83b, agreement check, 3 December)"
+    },
+    {
+      "path": "lab-campaign-7236.digicert.tsr",
+      "sha256": "3ebc1da650067ee917943de95154b856782072cd9baad06c3e57371843e2806c",
+      "bytes": 6006,
+      "role": "DigiCert RFC 3161 time-stamp of entry No. 7236"
+    },
+    {
+      "path": "ledger-entry-7343.json",
+      "sha256": "341b81cd34e3be753f77f35d7f58a2998e0c6b42f058dade22025cc2f01949c6",
+      "bytes": 5075,
+      "role": "Proof Ledger entry No. 7343 (lab run 01a24090-52ed-7f5c-a8c0-8968974e4bff, agreement check, 4 December)"
+    },
+    {
+      "path": "lab-campaign-7343.digicert.tsr",
+      "sha256": "713a270e72091cf534cdad1fabbf7dab973703626611528478f173304787e8a0",
+      "bytes": 6006,
+      "role": "DigiCert RFC 3161 time-stamp of entry No. 7343"
+    },
+    {
+      "path": "digicert-trusted-root-g4.pem",
+      "sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+      "bytes": 1988,
+      "role": "DigiCert Trusted Root G4 (root certificate of the time-stamps)"
+    },
+    {
+      "path": "neo-ai-model-lab-lili-lab-brief-no1-2026-12-05.pdf",
+      "sha256": "5f51a57671835c1d187c45da73596ea30da520c3156fda4f51f362f746ce7690",
+      "bytes": 1153963,
+      "role": "NEO AI Model Lab - LILI Lab Brief No. 1 - 5 December 2026 - Public edition (8 pages), served by the sites as NEO_AI_Model_Lab_LILI_Lab_Brief_No1_2026-12-05.pdf"
+    }
+  ],
+  "results": null,
+  "metrics": {
+    "lab_brief": {
+      "schema": "neolabs.brief/1",
+      "brief": "NEO Labs Lab Brief No. 1, 2026-12-05",
+      "task_set": "the 99 tasks of Official Test No. 4 (v7-2026-11-25), one known answer each",
+      "formulas": "docs/lili/iteration-x3/00_BASELINE.md: cost per correct answer = cost of all answers / exact answers; median over completed answers; p95 by linear interpolation over all answers; typical cost = median cost of one answer",
+      "verification": "every value recomputed on 2026-12-05 from the report.csv of each lab run (Global Super Admin, Model Lab) by the formulas above; the references are the rows of Claude Opus 5.5 and GPT-5.5 in Official Test No. 4 (run 01a2085e, sealed in Proof Ledger entry 3669)",
+      "systems": {
+        "fast": {
+          "label": "LILI (NEO AUTO), fast setting",
+          "run": "01a23bde-2876-73ee-b20a-1cee33ecd12f",
+          "date": "2026-12-03",
+          "answers": 99,
+          "exact": 97,
+          "failures": 0,
+          "cost_per_correct_usd": 0.00455698969072165,
+          "typical_cost_usd": 0.002138,
+          "median_s": 7.684,
+          "p95_s": 18.4079,
+          "first_words_s": 6.439
+        },
+        "safe": {
+          "label": "LILI (NEO AUTO), safe setting (agreement check on)",
+          "run": "01a23c64-9477-78c7-95a9-ac4face3a83b",
+          "date": "2026-12-03",
+          "answers": 99,
+          "exact": 99,
+          "failures": 0,
+          "cost_per_correct_usd": 0.025000515151515152,
+          "median_s": 10.096,
+          "p95_s": 40.2628,
+          "first_words_s": 6.71
+        },
+        "opus": {
+          "label": "Claude Opus 5.5 (Official Test No. 4)",
+          "run": "01a2085e-f80a-7484-8825-298e2ec04b18",
+          "date": "2026-11-23",
+          "answers": 99,
+          "exact": 99,
+          "failures": 0,
+          "cost_per_correct_usd": 0.04259829292929292,
+          "typical_cost_usd": 0.03656,
+          "median_s": 8.913,
+          "p95_s": 18.9207,
+          "first_words_s": 7.196
+        },
+        "gpt": {
+          "label": "GPT-5.5 (Official Test No. 4)",
+          "run": "01a2085e-f80a-7484-8825-298e2ec04b18",
+          "date": "2026-11-23",
+          "answers": 99,
+          "exact": 99,
+          "failures": 0,
+          "cost_per_correct_usd": 0.06309785858585859,
+          "typical_cost_usd": 0.062848,
+          "median_s": 12.073,
+          "p95_s": 30.7029,
+          "first_words_s": 10.182
+        },
+        "test4": {
+          "label": "LILI (NEO AUTO), Official Test No. 4",
+          "run": "01a2085e-f80a-7484-8825-298e2ec04b18",
+          "date": "2026-11-23",
+          "answers": 99,
+          "exact": 99,
+          "failures": 0,
+          "cost_per_correct_usd": 0.026275777777777776,
+          "typical_cost_usd": 0.002541,
+          "median_s": 10.889,
+          "p95_s": 28.3709,
+          "first_words_s": 6.306
+        }
+      },
+      "agreement_check": {
+        "confirmed": 169,
+        "wrong_among_confirmed": 0,
+        "runs": [
+          "01a235ad (43)",
+          "01a23c64 (69)",
+          "01a24090 (57)"
+        ]
+      },
+      "films": [
+        {
+          "file": "lili-brain-neo-auto-lab-2026-12-05.mp4",
+          "mission": "01a23be4-b5a8-7007-9e00-015a22e0d2a5",
+          "task": "c69-en",
+          "setting": "fast"
+        },
+        {
+          "file": "lili-brain-neo-auto-agreement-2026-12-05.mp4",
+          "mission": "01a23c65-1486-7a7b-8ba5-78d5cab8f16d",
+          "task": "c68-fr",
+          "setting": "safe"
+        }
+      ],
+      "seals": [
+        {
+          "ledger_seq": 6975,
+          "ledger_hash": "39c5359c1d8483e5ce0783f4727ee47012c825cb0b2249e3ca6ddd9fcb28ba26",
+          "lab_run": "01a235ad-f358-712a-a861-cd2b8c8075e5",
+          "label": "agreement check, 2 December",
+          "run_finished_at": "2026-12-02T07:50:31.379Z",
+          "digicert_time": "Dec  2 07:50:31 2026 GMT",
+          "digicert_serial": "9134c435a4bf0b38cb5c3abf39a85eff",
+          "tsr_file": "neolabs/proof/lab-brief-1/lab-campaign-6975.digicert.tsr",
+          "tsr_file_sha256": "5ab0684b84921faa22d39913ac3e5722effe9177359a3b241555ac3b5851600c",
+          "checked": "2026-12-05: openssl ts -verify -digest <ledger_hash> against the DigiCert Trusted Root G4: Verification OK; the ledger entry recomputes to its hash; the platform recomputes the sealed results digest from the stored rows: unchanged"
+        },
+        {
+          "ledger_seq": 7132,
+          "ledger_hash": "2f0444f70fa7649c5ad95b7632e2d4a30ac7e84c3222e99abe4f00ab9330abdb",
+          "lab_run": "01a23bde-2876-73ee-b20a-1cee33ecd12f",
+          "label": "fast setting, 3 December",
+          "run_finished_at": "2026-12-03T12:33:42.664Z",
+          "digicert_time": "Dec  3 12:33:42 2026 GMT",
+          "digicert_serial": "f0d9e59d4fefefc266ffbdce40d95935",
+          "tsr_file": "neolabs/proof/lab-brief-1/lab-campaign-7132.digicert.tsr",
+          "tsr_file_sha256": "b9e4ac958230abc68fadc8fd59d43b6934d06e1498ba1b4011403403459e66e1",
+          "checked": "2026-12-05: openssl ts -verify -digest <ledger_hash> against the DigiCert Trusted Root G4: Verification OK; the ledger entry recomputes to its hash; the platform recomputes the sealed results digest from the stored rows: unchanged"
+        },
+        {
+          "ledger_seq": 7236,
+          "ledger_hash": "4d02f04c8c545771303235937b67e19599639e9a6633dceab7af144a64baf14c",
+          "lab_run": "01a23c64-9477-78c7-95a9-ac4face3a83b",
+          "label": "agreement check, 3 December",
+          "run_finished_at": "2026-12-03T15:04:25.013Z",
+          "digicert_time": "Dec  3 15:04:25 2026 GMT",
+          "digicert_serial": "5265459f8293c5ce11ac3f5d993dd84c",
+          "tsr_file": "neolabs/proof/lab-brief-1/lab-campaign-7236.digicert.tsr",
+          "tsr_file_sha256": "3ebc1da650067ee917943de95154b856782072cd9baad06c3e57371843e2806c",
+          "checked": "2026-12-05: openssl ts -verify -digest <ledger_hash> against the DigiCert Trusted Root G4: Verification OK; the ledger entry recomputes to its hash; the platform recomputes the sealed results digest from the stored rows: unchanged"
+        },
+        {
+          "ledger_seq": 7343,
+          "ledger_hash": "11f2a02a4c000556c17746054d2ff4498a20bb342d0ba55eabad2f816451e157",
+          "lab_run": "01a24090-52ed-7f5c-a8c0-8968974e4bff",
+          "label": "agreement check, 4 December",
+          "run_finished_at": "2026-12-04T10:33:12.136Z",
+          "digicert_time": "Dec  4 10:33:12 2026 GMT",
+          "digicert_serial": "351b8831c8b4c85f60da964431b33db4",
+          "tsr_file": "neolabs/proof/lab-brief-1/lab-campaign-7343.digicert.tsr",
+          "tsr_file_sha256": "713a270e72091cf534cdad1fabbf7dab973703626611528478f173304787e8a0",
+          "checked": "2026-12-05: openssl ts -verify -digest <ledger_hash> against the DigiCert Trusted Root G4: Verification OK; the ledger entry recomputes to its hash; the platform recomputes the sealed results digest from the stored rows: unchanged"
+        }
+      ],
+      "references_proof": {
+        "test": "Official Test No. 4",
+        "ledger_seq": 3669,
+        "doi": "10.5281/zenodo.24486347",
+        "repository": "https://github.com/myneogroup-ai/neolabs-proofs/tree/main/packs/test-4",
+        "third_parties": [
+          "DigiCert",
+          "FreeTSA",
+          "Sigstore",
+          "OpenTimestamps (Bitcoin)",
+          "drand (League of Entropy)",
+          "Hugging Face",
+          "Internet Archive",
+          "Kaggle",
+          "Zenodo (CERN)"
+        ]
+      },
+      "by_class": {
+        "reasoning": {
+          "tasks": 36,
+          "fast": {
+            "exact": 36,
+            "cost_per_correct_usd": 0.0050611944444444446
+          },
+          "opus": {
+            "exact": 36,
+            "cost_per_correct_usd": 0.04111286111111111
+          },
+          "gpt": {
+            "exact": 36,
+            "cost_per_correct_usd": 0.06546208333333334
+          }
+        },
+        "data": {
+          "tasks": 36,
+          "fast": {
+            "exact": 35,
+            "cost_per_correct_usd": 0.0036751714285714284
+          },
+          "opus": {
+            "exact": 36,
+            "cost_per_correct_usd": 0.04226766666666666
+          },
+          "gpt": {
+            "exact": 36,
+            "cost_per_correct_usd": 0.06554119444444444
+          }
+        },
+        "code": {
+          "tasks": 27,
+          "fast": {
+            "exact": 26,
+            "cost_per_correct_usd": 0.005045923076923077
+          },
+          "opus": {
+            "exact": 27,
+            "cost_per_correct_usd": 0.0450197037037037
+          },
+          "gpt": {
+            "exact": 27,
+            "cost_per_correct_usd": 0.05668777777777778
+          }
+        }
+      },
+      "by_class_source": "recomputed on 2026-12-05 from the report CSVs of runs 01a23bde (fast setting) and 01a2085e (Official Test No. 4), grouped by task class",
+      "third_party_wall": [
+        {
+          "name": "DigiCert",
+          "kind": "Time-stamp authority, RFC 3161",
+          "what": "Sealed each LILI run of this brief the second it ended, and the protocol and results of Official Test No. 4",
+          "scope": "brief"
+        },
+        {
+          "name": "FreeTSA",
+          "kind": "Time-stamp authority, RFC 3161",
+          "what": "A second, independent time-stamp of the protocol and evidence pack of Official Test No. 4",
+          "scope": "test4"
+        },
+        {
+          "name": "Sigstore",
+          "kind": "Public transparency log",
+          "what": "Signature of the protocol and of the evidence pack in a public log that cannot be edited",
+          "scope": "test4"
+        },
+        {
+          "name": "OpenTimestamps",
+          "kind": "Bitcoin block chain",
+          "what": "The evidence pack committed to Bitcoin, a date no authority can withdraw",
+          "scope": "test4"
+        },
+        {
+          "name": "drand",
+          "kind": "League of Entropy",
+          "what": "Public random draw of the tasks published in full",
+          "scope": "test4"
+        },
+        {
+          "name": "Hugging Face",
+          "kind": "Open dataset",
+          "what": "Per-task public results, read back with the fingerprint of the pack",
+          "scope": "test4"
+        },
+        {
+          "name": "Internet Archive",
+          "kind": "Public archive",
+          "what": "Report, manifest and results archived as a public item",
+          "scope": "test4"
+        },
+        {
+          "name": "Kaggle",
+          "kind": "Open dataset",
+          "what": "Results table and data dictionary, identical to the official files",
+          "scope": "test4"
+        },
+        {
+          "name": "Zenodo (CERN)",
+          "kind": "DataCite DOI",
+          "what": "Permanent identifier 10.5281/zenodo.24486347 for the release of the public repository",
+          "scope": "test4"
+        }
+      ]
+    }
+  },
+  "costs": {
+    "computed": {
+      "scope": "Cost per correct answer computed by the platform from the token counts reported by the providers and the price tables in force"
+    },
+    "reconciled": null,
+    "reconciliation_limit": "Costs are computed by the platform; they are not invoices."
+  },
+  "proof_ledger": {
+    "entries": [
+      {
+        "entry": 6975,
+        "file": "ledger-entry-6975.json",
+        "hash": "39c5359c1d8483e5ce0783f4727ee47012c825cb0b2249e3ca6ddd9fcb28ba26",
+        "at": "2026-12-02T07:50:31.395Z"
+      },
+      {
+        "entry": 7132,
+        "file": "ledger-entry-7132.json",
+        "hash": "2f0444f70fa7649c5ad95b7632e2d4a30ac7e84c3222e99abe4f00ab9330abdb",
+        "at": "2026-12-03T12:33:42.687Z"
+      },
+      {
+        "entry": 7236,
+        "file": "ledger-entry-7236.json",
+        "hash": "4d02f04c8c545771303235937b67e19599639e9a6633dceab7af144a64baf14c",
+        "at": "2026-12-03T15:04:25.032Z"
+      },
+      {
+        "entry": 7343,
+        "file": "ledger-entry-7343.json",
+        "hash": "11f2a02a4c000556c17746054d2ff4498a20bb342d0ba55eabad2f816451e157",
+        "at": "2026-12-04T10:33:12.158Z"
+      }
+    ]
+  },
+  "timestamps": [
+    {
+      "authority": "DigiCert",
+      "standard": "RFC 3161",
+      "file": "lab-campaign-6975.digicert.tsr",
+      "imprint_sha256": "39c5359c1d8483e5ce0783f4727ee47012c825cb0b2249e3ca6ddd9fcb28ba26",
+      "covers": "the hash of Proof Ledger entry No. 6975",
+      "time": "2026-12-02T07:50:31Z",
+      "serial": "9134c435a4bf0b38cb5c3abf39a85eff",
+      "verify_command": "openssl ts -verify -digest 39c5359c1d8483e5ce0783f4727ee47012c825cb0b2249e3ca6ddd9fcb28ba26 -in lab-campaign-6975.digicert.tsr -CAfile digicert-trusted-root-g4.pem"
+    },
+    {
+      "authority": "DigiCert",
+      "standard": "RFC 3161",
+      "file": "lab-campaign-7132.digicert.tsr",
+      "imprint_sha256": "2f0444f70fa7649c5ad95b7632e2d4a30ac7e84c3222e99abe4f00ab9330abdb",
+      "covers": "the hash of Proof Ledger entry No. 7132",
+      "time": "2026-12-03T12:33:42Z",
+      "serial": "f0d9e59d4fefefc266ffbdce40d95935",
+      "verify_command": "openssl ts -verify -digest 2f0444f70fa7649c5ad95b7632e2d4a30ac7e84c3222e99abe4f00ab9330abdb -in lab-campaign-7132.digicert.tsr -CAfile digicert-trusted-root-g4.pem"
+    },
+    {
+      "authority": "DigiCert",
+      "standard": "RFC 3161",
+      "file": "lab-campaign-7236.digicert.tsr",
+      "imprint_sha256": "4d02f04c8c545771303235937b67e19599639e9a6633dceab7af144a64baf14c",
+      "covers": "the hash of Proof Ledger entry No. 7236",
+      "time": "2026-12-03T15:04:25Z",
+      "serial": "5265459f8293c5ce11ac3f5d993dd84c",
+      "verify_command": "openssl ts -verify -digest 4d02f04c8c545771303235937b67e19599639e9a6633dceab7af144a64baf14c -in lab-campaign-7236.digicert.tsr -CAfile digicert-trusted-root-g4.pem"
+    },
+    {
+      "authority": "DigiCert",
+      "standard": "RFC 3161",
+      "file": "lab-campaign-7343.digicert.tsr",
+      "imprint_sha256": "11f2a02a4c000556c17746054d2ff4498a20bb342d0ba55eabad2f816451e157",
+      "covers": "the hash of Proof Ledger entry No. 7343",
+      "time": "2026-12-04T10:33:12Z",
+      "serial": "351b8831c8b4c85f60da964431b33db4",
+      "verify_command": "openssl ts -verify -digest 11f2a02a4c000556c17746054d2ff4498a20bb342d0ba55eabad2f816451e157 -in lab-campaign-7343.digicert.tsr -CAfile digicert-trusted-root-g4.pem"
+    }
+  ],
+  "limits": [
+    "Each setting was measured once.",
+    "Times include the providers' queues.",
+    "Results may differ on other tasks, dates or configurations.",
+    "This brief does not change the published results of the official tests."
+  ]
+}

@@ -123,9 +123,13 @@ export async function checkPack(read) {
   else if (index.manifest_sha256 !== digest) add('index', 'integrity', 'discrepancy', 'Publication index', `The index names manifest ${String(index.manifest_sha256)}; this manifest is ${digest}.`);
   else add('index', 'integrity', 'verified', 'Manifest fingerprint', `SHA-256 of the RFC 8785 form: ${digest}. The publication index names the same manifest.`);
 
-  // Results: the rows, the expected scenarios, the Merkle root, the figures.
-  const results = await json(manifest.results.file);
-  if (results === null || results === undefined || results.schema !== RESULTS_SCHEMA) {
+  // Results: the rows, the expected scenarios, the Merkle root, the figures. A Lab Brief (ADR-0161) publishes lab
+  // measurements, not an official test: its figures are in the manifest, sealed by its ledger entries and time-stamps.
+  const brief = manifest.kind === 'lab-brief';
+  const results = brief ? null : await json(manifest.results.file);
+  if (brief) {
+    add('scores', 'scores', 'not_applicable', 'Per-task results', 'A Lab Brief reports lab measurements, not an official test: its figures are in the manifest (metrics.lab_brief), sealed by the Proof Ledger entries and time-stamps below. Its per-task results are not published.');
+  } else if (results === null || results === undefined || results.schema !== RESULTS_SCHEMA) {
     add('scores', 'scores', 'insufficient', 'Scores', 'The per-task results are not in this folder: the published figures cannot be recomputed.');
   } else {
     const have = new Set(results.rows.map((row) => `${row.system}|${row.task_id}`));
@@ -151,17 +155,20 @@ export async function checkPack(read) {
 
   // Provenance: the Proof Ledger entry and the time-stamps the manifest names.
   const ledger = manifest.proof_ledger;
-  if (ledger === null || ledger === undefined) add('ledger', 'provenance', 'not_applicable', 'Proof Ledger', 'This test has no Proof Ledger entry.');
-  else {
-    const entry = await json(ledger.file);
-    if (entry === null || entry === undefined) add('ledger', 'provenance', 'insufficient', 'Proof Ledger', 'The ledger entry is not in this folder.');
-    else {
-      const hash = await ledgerHash(entry);
-      const ok = hash === entry.hash && hash === ledger.hash;
-      add('ledger', 'provenance', ok ? 'verified' : 'discrepancy', `Proof Ledger entry no. ${String(ledger.entry)}`, ok ? `The entry recomputes to its recorded hash ${hash}.` : `Recomputed ${hash}; recorded ${String(entry.hash)}; manifest ${String(ledger.hash)}.`);
-      add('ledger-digest', 'provenance', 'insufficient', 'Results digest of the ledger', 'The digest sealed in the ledger covers the full answers and judgements, which are not public. It is recomputed inside NEO AI (Global Super Admin); the public rows are bound by the Merkle root above.');
-    }
+  // One entry for an official test; one entry per lab run for a Lab Brief (`proof_ledger.entries`).
+  const ledgers = ledger === null || ledger === undefined ? [] : Array.isArray(ledger.entries) ? ledger.entries : [ledger];
+  if (ledgers.length === 0) add('ledger', 'provenance', 'not_applicable', 'Proof Ledger', 'This test has no Proof Ledger entry.');
+  let sealed = 0;
+  for (const one of ledgers) {
+    const id = ledgers.length > 1 ? `ledger:${String(one.entry)}` : 'ledger';
+    const entry = await json(one.file);
+    if (entry === null || entry === undefined) { add(id, 'provenance', 'insufficient', 'Proof Ledger', 'The ledger entry is not in this folder.'); continue; }
+    const hash = await ledgerHash(entry);
+    const ok = hash === entry.hash && hash === one.hash;
+    add(id, 'provenance', ok ? 'verified' : 'discrepancy', `Proof Ledger entry no. ${String(one.entry)}`, ok ? `The entry recomputes to its recorded hash ${hash}.` : `Recomputed ${hash}; recorded ${String(entry.hash)}; manifest ${String(one.hash)}.`);
+    sealed += 1;
   }
+  if (sealed > 0) add('ledger-digest', 'provenance', 'insufficient', 'Results digest of the ledger', brief ? 'The digest sealed in each ledger entry covers the full answers of its lab run, which are not public. It is recomputed inside NEO AI (Global Super Admin).' : 'The digest sealed in the ledger covers the full answers and judgements, which are not public. It is recomputed inside NEO AI (Global Super Admin); the public rows are bound by the Merkle root above.');
   for (const stamp of manifest.timestamps ?? []) {
     const token = await read(stamp.file);
     if (token === null) { add(`ts:${stamp.file}`, 'date', 'insufficient', `${stamp.authority} time-stamp`, 'The token is not in this folder.'); continue; }
@@ -172,7 +179,8 @@ export async function checkPack(read) {
 
   // Costs.
   const costs = manifest.costs ?? {};
-  add('cost-computed', 'costs', 'verified', 'Costs computed by the platform', `${String(costs.computed?.scope ?? 'Inference cost per answer')}: part of the recomputed figures above.`);
+  if (brief) add('cost-computed', 'costs', 'insufficient', 'Costs computed by the platform', 'The costs of a Lab Brief are computed by the platform; its per-task rows are not published, so they cannot be recomputed here.');
+  else add('cost-computed', 'costs', 'verified', 'Costs computed by the platform', `${String(costs.computed?.scope ?? 'Inference cost per answer')}: part of the recomputed figures above.`);
   add('cost-invoices', 'costs', costs.reconciled === null || costs.reconciled === undefined ? 'insufficient' : costs.reconciled.status, 'Costs reconciled with provider invoices', costs.reconciled?.detail ?? costs.reconciliation_limit ?? 'No reconciliation is recorded.');
   for (const item of costs.out_of_scope ?? []) add(`cost-out:${item}`, 'costs', 'not_applicable', 'Out of scope', item);
 

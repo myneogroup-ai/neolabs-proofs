@@ -9,6 +9,9 @@ that verifies them. Nothing here calls an AI model.
   answer, no reviewer name, no provider of a LILI profile.
 - `packs/<test>/publication-index.json` - the external proofs added after the manifest was sealed, each in its real
   state: verified, pending, discrepancy, insufficient data, not applicable.
+- `packs/lab-brief-<n>/` - a Lab Brief of the NEO AI Model Lab (kind `lab-brief`): lab measurements, not an official
+  test. Its manifest holds the brief's figures (`metrics.lab_brief`), its Proof Ledger entries and their DigiCert
+  RFC 3161 tokens, and the PDF; there are no public per-task results, so nothing is recomputed beyond the seals.
 - `verify/` - the scorer and the checks. `node verify/cli.mjs verify packs/<test>` runs them offline (Node 20+).
 
 What a pack proves: the files are the ones NEO AI sealed, at the attested dates, and the published figures are the
