@@ -1,7 +1,7 @@
 {
   "schema": "neolabs.publication-index/1",
   "manifest_sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
-  "updated_at": "2026-12-05T15:50:15.124Z",
+  "updated_at": "2026-12-05T15:52:12.807Z",
   "proofs": [
     {
       "provider": "FreeTSA",
@@ -36,11 +36,12 @@
     {
       "provider": "OpenTimestamps (Bitcoin)",
       "group": "date",
-      "status": "pending",
+      "status": "verified",
       "file": "proofs/manifest.jcs.ots",
       "must_contain_manifest_digest": true,
-      "detail": "Submitted to the public calendars; awaiting confirmation in a Bitcoin block.",
-      "checked_at": "2026-12-05T15:26:18Z"
+      "detail": "The proof commits the manifest to Bitcoin block 978896. Check it on your own node: ots verify proofs/manifest.jcs.ots",
+      "url": "https://blockstream.info/block-height/978896",
+      "checked_at": "2026-12-05T15:52:08Z"
     },
     {
       "provider": "Sigstore (Fulcio, Rekor)",
@@ -51,6 +52,17 @@
       "detail": "Signed by the workflow https://github.com/myneogroup-ai/neolabs-proofs/.github/workflows/proofs.yml@refs/heads/main; inclusion in Rekor verified.",
       "verify_command": "cosign verify-blob --bundle proofs/manifest.sigstore.json --certificate-identity https://github.com/myneogroup-ai/neolabs-proofs/.github/workflows/proofs.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com proofs/manifest.jcs",
       "checked_at": "2026-12-05T14:19:49Z"
+    },
+    {
+      "provider": "Zenodo (release archive, DataCite DOI)",
+      "group": "provenance",
+      "status": "verified",
+      "file": "proofs/zenodo-release-record.json",
+      "must_name_manifest_digest": true,
+      "doi": "10.5281/zenodo.24866533",
+      "url": "https://doi.org/10.5281/zenodo.24866533",
+      "checked_at": "2026-12-05T15:52:12Z",
+      "detail": "Release lab-brief-1-2026-12-05 of this repository is archived by Zenodo under DOI 10.5281/zenodo.24866533. The archive was downloaded and holds the manifest of this pack, byte for byte."
     }
   ]
 }

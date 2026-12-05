@@ -1,0 +1,13 @@
+{
+  "doi": "10.5281/zenodo.24866533",
+  "url": "https://doi.org/10.5281/zenodo.24866533",
+  "record": "https://zenodo.org/records/24866533",
+  "release": "lab-brief-1-2026-12-05",
+  "archive": {
+    "name": "myneogroup-ai/neolabs-proofs-lab-brief-1-2026-12-05.zip",
+    "sha256": "bad18198619b1ddca7ef9cbddf3ba2566617fbc7fbd86c1807920d65ad456f45"
+  },
+  "manifest_sha256": "c7de7240c98aa44fa5fa7bd6529bbc62a0774d74c12cffc5de7a73b37fb5ba0e",
+  "manifest_file_sha256": "3098882864f7ab8df924e42358ab0947ca75612dfff228fc72b96ebfbc80c26d",
+  "checked_at": "2026-12-05T15:52:12Z"
+}
