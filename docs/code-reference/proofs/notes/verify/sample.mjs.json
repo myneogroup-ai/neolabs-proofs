@@ -1,0 +1,13 @@
+{
+ "file": "verify/sample.mjs",
+ "overview": {
+  "text": "Draws the public sample of a campaign from a drand round.",
+  "code": "4cbb5d6b266d2e71"
+ },
+ "symbols": {
+  "drawSample": {
+   "text": "The scenarios with the smallest SHA-256 of the randomness and their identifier. Anyone can repeat it.",
+   "code": "808d1fce3c2e53f4"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "file": "recalc/recalculate.py",
+ "overview": {
+  "text": "A second implementation of the published rules, in Python, that shares no code with the verifier. It compares the announced figures with the recalculated ones.",
+  "code": "1a64225c0b16ede2"
+ },
+ "symbols": {
+  "TOLERANCE": {
+   "text": "The relative difference accepted between two decimal numbers. Whole numbers must be equal.",
+   "code": "a3cd698f973520ba"
+  },
+  "announced_judged": {
+   "text": "The announced figures of a test scored by reviewers, under the names used here.",
+   "code": "29b59ea0388dcfe2"
+  },
+  "announced_known": {
+   "text": "The announced figures of a test with known answers, under the names used here.",
+   "code": "17c975e900aec81f"
+  },
+  "compare": {
+   "text": "Says whether two figures match, differ, or cannot be compared because one is missing.",
+   "code": "febc15ce9269f18f"
+  },
+  "fmt": {
+   "text": "Writes a value for the report table.",
+   "code": "48759538237a0d03"
+  },
+  "main": {
+   "text": "Reads the pack, recalculates every indicator and writes the report. Exit code 0 for a match, 1 for a difference, 2 for a pack that cannot be read.",
+   "code": "cac9ad798d8fc99a"
+  },
+  "mean": {
+   "text": "The mean of the values, or nothing for an empty list.",
+   "code": "ccb457ff9cd80834"
+  },
+  "median": {
+   "text": "The median of the values, or nothing for an empty list.",
+   "code": "4b6312582e639ca0"
+  },
+  "numbers": {
+   "text": "The numeric values of one column, without the true or false values.",
+   "code": "1bf54e8d356227fd"
+  },
+  "read": {
+   "text": "Reads one file of a pack, from a folder or from an https address.",
+   "code": "e3c6d65d7c2a1a0e"
+  }
+ }
+}

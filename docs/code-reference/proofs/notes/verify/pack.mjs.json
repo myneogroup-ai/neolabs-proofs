@@ -1,0 +1,65 @@
+{
+ "file": "verify/pack.mjs",
+ "overview": {
+  "text": "Builds the manifest of an evidence pack and runs every check on a pack.",
+  "code": "46b553e13c528d7f"
+ },
+ "symbols": {
+  "INDEX_SCHEMA": {
+   "text": "The name of the publication index format.",
+   "code": "90837d1f536cb43e"
+  },
+  "MANIFEST_SCHEMA": {
+   "text": "The name of the manifest format.",
+   "code": "7723e6196ad6a161"
+  },
+  "RESULTS_SCHEMA": {
+   "text": "The name of the public results format.",
+   "code": "96042ed5c884ffa7"
+  },
+  "STATUSES": {
+   "text": "The five results a check can give.",
+   "code": "40f757cb3fa459f3"
+  },
+  "buildManifest": {
+   "text": "Builds the manifest: inventory, results, Merkle root, recalculated figures, costs, ledger and limits.",
+   "code": "93f1a964d9a44a70"
+  },
+  "checkPack.add": {
+   "text": "Records the result of one check.",
+   "code": "005f0a6e2aa06092"
+  },
+  "checkPack.json": {
+   "text": "Reads a JSON file of the pack: `null` when missing, `undefined` when it is not valid JSON.",
+   "code": "dfa6ed8abe031e4b"
+  },
+  "contains": {
+   "text": "Says whether some bytes hold a given run of bytes.",
+   "code": "dd30c36d07d4e062"
+  },
+  "decoder": {
+   "text": "The shared UTF-8 decoder.",
+   "code": "ade1311b655faa78"
+  },
+  "hexBytes": {
+   "text": "Turns hexadecimal text into bytes.",
+   "code": "11656c3efc09f95e"
+  },
+  "ledgerHash.sorted": {
+   "text": "Writes a value as JSON with sorted keys, as the ledger does.",
+   "code": "872d0e18ea214918"
+  },
+  "manifestDigest": {
+   "text": "The fingerprint of a manifest: SHA-256 of its canonical form.",
+   "code": "b4a65fc90506bb27"
+  },
+  "summary.count": {
+   "text": "Counts the checks that have one status.",
+   "code": "8d8e070152ea1167"
+  },
+  "text": {
+   "text": "Turns bytes into text.",
+   "code": "add391048fb9232c"
+  }
+ }
+}

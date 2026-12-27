@@ -1,0 +1,33 @@
+{
+ "file": "verify/site/verify-page.js",
+ "overview": {
+  "text": "Runs every check of a pack in the visitor's browser and shows the results by group.",
+  "code": "857e5d542d11cd34"
+ },
+ "symbols": {
+  "GROUPS": {
+   "text": "The eight groups of the page, with their title and hint.",
+   "code": "c35a8ca5d66479d1"
+  },
+  "LABEL": {
+   "text": "The words shown for each status.",
+   "code": "a5316e3405f83c26"
+  },
+  "el": {
+   "text": "Makes one page element with its attributes and content.",
+   "code": "0729904cf301f93d"
+  },
+  "render": {
+   "text": "Shows the headline, the counts and one section for each group.",
+   "code": "2f9be3e0df62d5e9"
+  },
+  "run": {
+   "text": "Checks a pack and shows the result, or the error.",
+   "code": "7629bc5433bdf6bb"
+  },
+  "start": {
+   "text": "Reads the address of the pack, accepts only a pack of the official site, and connects the folder button.",
+   "code": "5da0260e4f57a36b"
+  }
+ }
+}

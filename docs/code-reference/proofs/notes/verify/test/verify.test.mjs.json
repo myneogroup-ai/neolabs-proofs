@@ -1,0 +1,89 @@
+{
+ "file": "verify/test/verify.test.mjs",
+ "overview": {
+  "text": "The tests of the verifier. No network: the outside services are replaced by local stand-ins.",
+  "code": "eff4e383ad17b939"
+ },
+ "symbols": {
+  "SYSTEMS": {
+   "text": "The invented systems of the test data.",
+   "code": "5e744d78a5d04cca"
+  },
+  "campaign": {
+   "text": "Makes invented results.",
+   "code": "3e779bee9f5aa50f"
+  },
+  "drand": {
+   "text": "The module under test, loaded for the beacon tests.",
+   "code": "a79337c633022839"
+  },
+  "enc": {
+   "text": "The shared UTF-8 encoder.",
+   "code": "abd60e026c7c8d52"
+  },
+  "hub": {
+   "text": "A stand-in for Hugging Face.",
+   "code": "60c48921c533bdc7"
+  },
+  "hub.answer": {
+   "text": "One answer of the stand-in.",
+   "code": "a65de294ede98769"
+  },
+  "hub.fetcher": {
+   "text": "Replaces the network calls to Hugging Face.",
+   "code": "eaa418432b64a54e"
+  },
+  "osf": {
+   "text": "A stand-in for OSF.",
+   "code": "874adf1c57432148"
+  },
+  "osf.fetcher": {
+   "text": "Replaces the network calls to OSF.",
+   "code": "3d06b763362c0115"
+  },
+  "osf.fetcher.ok": {
+   "text": "One successful answer of the stand-in.",
+   "code": "8cb3d68407ad796c"
+  },
+  "pack": {
+   "text": "Makes a complete invented pack, with the change a test asks for.",
+   "code": "622a655365d1b9d0"
+  },
+  "proof": {
+   "text": "One invented external proof.",
+   "code": "83c00ac97184d043"
+  },
+  "proofs": {
+   "text": "The external proofs of the test packs.",
+   "code": "c34ac39fe23540e2"
+  },
+  "reader": {
+   "text": "Reads a file from the pack in memory.",
+   "code": "2be2bd12626e0fb8"
+  },
+  "repository": {
+   "text": "A stand-in for Zenodo that can fail or change a content.",
+   "code": "03addc2853050879"
+  },
+  "repository.answer": {
+   "text": "One answer of the stand-in.",
+   "code": "c80a904add4b67ab"
+  },
+  "repository.fetcher": {
+   "text": "Replaces the network calls to Zenodo.",
+   "code": "5341ceed3a7a9052"
+  },
+  "repository.md5": {
+   "text": "The checksum the stand-in answers.",
+   "code": "3ad3e6b704418db0"
+  },
+  "run": {
+   "text": "Runs one case.",
+   "code": "fe56ee3c113f8a72"
+  },
+  "statusOf": {
+   "text": "The status of one check.",
+   "code": "eebcdcc0303f0d9a"
+  }
+ }
+}

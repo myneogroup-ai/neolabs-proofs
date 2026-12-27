@@ -1,0 +1,37 @@
+{
+ "file": "verify/score.mjs",
+ "overview": {
+  "text": "Recalculates every published figure from the public results, with the rules of the lab report.",
+  "code": "dfc65155515d70b9"
+ },
+ "symbols": {
+  "MEASURES": {
+   "text": "The four measures compared: quality, exact answers, time and cost.",
+   "code": "0872c1366d9342bc"
+  },
+  "MIN_PAIRS_FOR_CLAIM": {
+   "text": "The smallest number of common tasks for a comparison to count.",
+   "code": "ad904685a2250e99"
+  },
+  "orderSystems": {
+   "text": "Lists the systems, LILI profiles first.",
+   "code": "1023de3c67570fa6"
+  },
+  "orderSystems.isProfile": {
+   "text": "Says whether a system is a LILI profile.",
+   "code": "7a1e9a01bad4da78"
+  },
+  "publishedOf.est": {
+   "text": "Keeps the value, the interval and the count of an estimate.",
+   "code": "e214a379f4fbf850"
+  },
+  "score": {
+   "text": "Recalculates the table of systems, the comparisons and the facts about the reviewers' scores.",
+   "code": "1495276008d2f400"
+  },
+  "score.valueOf": {
+   "text": "The value of one measure for one row, or `null`.",
+   "code": "da8c0a187504d50e"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "file": "verify/publish.mjs",
+ "overview": {
+  "text": "Sends a pack to Hugging Face, or the protocol of a test to OSF. A rehearsal is private and is deleted at the end.",
+  "code": "7ac9f35bcfef1ec2"
+ },
+ "symbols": {
+  "base64": {
+   "text": "Writes bytes in base64.",
+   "code": "3cfb74c2e7277b62"
+  },
+  "caller": {
+   "text": "Makes the function that calls one service. An error keeps at most 160 characters of the answer and hides the token.",
+   "code": "8bed37bd76489255"
+  },
+  "text": {
+   "text": "Turns text into UTF-8 bytes.",
+   "code": "df288ba417bf7399"
+  }
+ }
+}

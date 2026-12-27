@@ -1,0 +1,21 @@
+{
+ "file": "verify/known.mjs",
+ "overview": {
+  "text": "The measures of a test whose tasks have one known answer: exact answers, cost for each success, and the thresholds fixed before the run.",
+  "code": "d23d25402e98cecf"
+ },
+ "symbols": {
+  "measuresOf": {
+   "text": "The measures of one system over its rows. The cost counts the failed answers too.",
+   "code": "f36f60cf835b2e22"
+  },
+  "median": {
+   "text": "The median of the values, or `null` for an empty list.",
+   "code": "ad1e7a18f6919292"
+  },
+  "numbers": {
+   "text": "The numeric values of one column.",
+   "code": "8e041327409b9a2d"
+  }
+ }
+}

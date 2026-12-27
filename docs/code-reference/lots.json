@@ -1,0 +1,24 @@
+{
+ "schema": "neo.code-reference-lots/1",
+ "about": "One entry per part of the repository. The first part that matches a file owns it.",
+ "lots": {
+  "proofs": {
+   "project": "tsconfig.json",
+   "typescript": "package.json",
+   "source_root": "",
+   "other": true,
+   "audit_lot": "R8",
+   "title": "The verifier and its tools",
+   "include": [
+    ""
+   ],
+   "exclude": [
+    "vendor",
+    "dist",
+    "code_reference",
+    "migration-guard",
+    "packs"
+   ]
+  }
+ }
+}

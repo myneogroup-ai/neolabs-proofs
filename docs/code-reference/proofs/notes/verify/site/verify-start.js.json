@@ -1,0 +1,8 @@
+{
+ "file": "verify/site/verify-start.js",
+ "overview": {
+  "text": "Starts the page. It is a separate file because the sites forbid inline scripts.",
+  "code": "db56321f2f20f651"
+ },
+ "symbols": {}
+}

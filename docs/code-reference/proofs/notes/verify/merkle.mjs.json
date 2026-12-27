@@ -1,0 +1,33 @@
+{
+ "file": "verify/merkle.mjs",
+ "overview": {
+  "text": "A Merkle tree over the rows of a test (RFC 6962). One row can be proven to belong to the sealed set without showing the others.",
+  "code": "acfca556fb85f99c"
+ },
+ "symbols": {
+  "h": {
+   "text": "SHA-256 of a prefix byte followed by the parts.",
+   "code": "584b8c289045f19a"
+  },
+  "leafHash": {
+   "text": "The hash of a leaf.",
+   "code": "6bbfcdafcbb4ce4e"
+  },
+  "merkleRoot": {
+   "text": "The root of a list of rows, in hexadecimal.",
+   "code": "4e98dab7e8c44e7f"
+  },
+  "pathOf": {
+   "text": "The sibling hashes from one leaf up to the root.",
+   "code": "28504c58acf94aad"
+  },
+  "rootOf": {
+   "text": "The root of a list of leaf hashes.",
+   "code": "5717023a1da722b8"
+  },
+  "split": {
+   "text": "The largest power of two below the number of leaves, where the tree splits.",
+   "code": "26f9d92317e275b4"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "file": "verify/jcs.mjs",
+ "overview": {
+  "text": "The canonical form of JSON (RFC 8785) and the SHA-256 helpers. It runs in Node and in a browser.",
+  "code": "a7bfbea8f24737ec"
+ },
+ "symbols": {
+  "bytesOf": {
+   "text": "Turns text or a buffer into bytes.",
+   "code": "59329d91dab947fc"
+  },
+  "canonicalize": {
+   "text": "The canonical text of a JSON value. It refuses a value that JSON cannot carry.",
+   "code": "1b53c0650517e703"
+  },
+  "encoder": {
+   "text": "The shared UTF-8 encoder.",
+   "code": "a8bb9a2cfa9807f1"
+  },
+  "hex": {
+   "text": "Writes bytes in lower-case hexadecimal.",
+   "code": "3278a2cfc21aa96e"
+  },
+  "unhex": {
+   "text": "Reads lower-case hexadecimal back to bytes, and refuses any other text.",
+   "code": "ea1cbb9e6131e6b8"
+  }
+ }
+}

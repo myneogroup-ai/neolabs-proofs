@@ -1,0 +1,37 @@
+{
+ "file": "verify/archive.mjs",
+ "overview": {
+  "text": "Prepares and sends an edition to the Internet Archive, and prepares the folder of a Kaggle dataset.",
+  "code": "578e13f9209f4463"
+ },
+ "symbols": {
+  "CSV_COLUMNS": {
+   "text": "The columns of the public CSV, in order.",
+   "code": "20fa65eb1c6b8db6"
+  },
+  "LICENCE": {
+   "text": "The address of the CC BY 4.0 licence.",
+   "code": "2f55f4fc313c55a1"
+  },
+  "ascii": {
+   "text": "Replaces every character outside plain ASCII with a hyphen, because the Archive reads headers as bytes.",
+   "code": "90e8722bd263d9e9"
+  },
+  "cell": {
+   "text": "Writes one CSV cell, with quotes when the value needs them.",
+   "code": "fceeedac5f9e993a"
+  },
+  "publishToInternetArchive.hide": {
+   "text": "Removes both access keys from an error text.",
+   "code": "868cb57444b756c0"
+  },
+  "publishToInternetArchive.served": {
+   "text": "The SHA-256 of the file the Archive serves now, or nothing when it does not serve it.",
+   "code": "39c520d76ba59c82"
+  },
+  "text": {
+   "text": "Turns text into UTF-8 bytes.",
+   "code": "df288ba417bf7399"
+  }
+ }
+}

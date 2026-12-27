@@ -1,0 +1,57 @@
+{
+ "file": "verify/stats.mjs",
+ "overview": {
+  "text": "The statistics of the report. The same data and the same seed always give the same numbers.",
+  "code": "72edf65b372003e8"
+ },
+ "symbols": {
+  "BOOTSTRAP_RESAMPLES": {
+   "text": "The number of resamples for an interval.",
+   "code": "a02833deae6300c9"
+  },
+  "PERMUTATIONS": {
+   "text": "The number of sign flips for a paired test.",
+   "code": "b3fd9d6147402006"
+  },
+  "bootstrap": {
+   "text": "The value of a statistic with its 95% interval, by resampling.",
+   "code": "216c4edf0109c34d"
+  },
+  "excludesZero": {
+   "text": "Says whether an interval stays on one side of zero.",
+   "code": "08a62f5275216a16"
+  },
+  "holm": {
+   "text": "Holm's correction: which of several comparisons stay significant.",
+   "code": "ac4d8d35395329a2"
+  },
+  "mean": {
+   "text": "The mean, or `null` for an empty list.",
+   "code": "a564e10688346750"
+  },
+  "meanCi": {
+   "text": "The mean with its interval.",
+   "code": "4fbc0a4ae92d00e1"
+  },
+  "median": {
+   "text": "The median, or `null` for an empty list.",
+   "code": "cfd54992c7cf6207"
+  },
+  "medianCi": {
+   "text": "The median with its interval.",
+   "code": "2aa387b55f9ec825"
+  },
+  "percentile": {
+   "text": "The value at a given position of a sorted list.",
+   "code": "1c8ecd79f3b539a4"
+  },
+  "seededRandom": {
+   "text": "A repeatable random generator started from a text.",
+   "code": "9aced68b0aebe2af"
+  },
+  "signFlipP": {
+   "text": "The p-value of a paired sign-flip test.",
+   "code": "a3e0f2b4d33a734f"
+  }
+ }
+}

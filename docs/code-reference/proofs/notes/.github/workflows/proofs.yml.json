@@ -1,0 +1,21 @@
+{
+ "file": ".github/workflows/proofs.yml",
+ "overview": {
+  "text": "Checks every pack, then signs and time-stamps the manifests and records each external proof. Permanent public deposits run only from a manual start with the exact word typed in.",
+  "code": "84cb234e2947a55e"
+ },
+ "symbols": {
+  "prove": {
+   "text": "On `main` only: signs, time-stamps, follows the pending proofs, makes the deposits asked for, verifies again and commits the proofs.",
+   "code": "ab557836c98c8ed0"
+  },
+  "rehearse": {
+   "text": "On a manual start only: tries each outside service in its test mode. Nothing permanent, nothing committed.",
+   "code": "5493a0a48e0e2c9c"
+  },
+  "verify": {
+   "text": "Runs the tests, verifies every pack and repeats the calculation in Python. A difference fails the run.",
+   "code": "d9ade8174a3591f8"
+  }
+ }
+}

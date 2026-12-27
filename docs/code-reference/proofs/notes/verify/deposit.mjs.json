@@ -1,0 +1,21 @@
+{
+ "file": "verify/deposit.mjs",
+ "overview": {
+  "text": "Deposits a pack in Zenodo or in its sandbox, after checking every file against the manifest.",
+  "code": "88798735f5a199e2"
+ },
+ "symbols": {
+  "HOLDER": {
+   "text": "The company named as creator of each deposit.",
+   "code": "8e1b9c8e3e760c16"
+  },
+  "deposit.call": {
+   "text": "One call to the service. An error gives the step and the HTTP code, never the body.",
+   "code": "7a0479b5c8ba4fcd"
+  },
+  "md5Of": {
+   "text": "The MD5 of some bytes, to compare with the checksum Zenodo returns.",
+   "code": "230aebc4246503df"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "file": "recalc/gitlab-ci.yml",
+ "overview": {
+  "text": "The GitLab job that runs the Python recalculation on another host.",
+  "code": "d96903927184286d"
+ },
+ "symbols": {}
+}

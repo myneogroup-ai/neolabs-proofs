@@ -1,0 +1,17 @@
+{
+ "file": "verify/drand.mjs",
+ "overview": {
+  "text": "Checks a round of the drand public randomness beacon used to draw a public sample.",
+  "code": "785a99039956fb30"
+ },
+ "symbols": {
+  "DST": {
+   "text": "The domain separation text that the signature scheme requires.",
+   "code": "7e0d6b12239ec388"
+  },
+  "HEX": {
+   "text": "The form of a hexadecimal text with whole bytes.",
+   "code": "79c8aacee2d26544"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "file": "verify/cli.mjs",
+ "overview": {
+  "text": "The command line of the verifier: verify, build, sign preparation, draw and deposits.",
+  "code": "a9b2db8b5a9b5c66"
+ },
+ "symbols": {
+  "LABEL": {
+   "text": "The word printed for each status.",
+   "code": "cbd2652df4032d21"
+  },
+  "folderReader": {
+   "text": "Gives a reader limited to one folder. A path that leaves the folder returns nothing.",
+   "code": "878e1179ffa94198"
+  },
+  "main": {
+   "text": "Runs one command and returns its exit code.",
+   "code": "bf9f8cb069b74ef0"
+  },
+  "main.read": {
+   "text": "Reads a file of the pack, or returns nothing when it does not exist.",
+   "code": "a932f115ef1eabfb"
+  }
+ }
+}
